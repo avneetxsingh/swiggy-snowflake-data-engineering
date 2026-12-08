@@ -1,6 +1,6 @@
 # Validation
 
-Run `15_validate_project.sql` after the pipeline completes. It only reads tables and streams; selecting a stream does not consume its changes.
+Run `sql/15_validate_project.sql` after the pipeline completes. It only reads tables and streams; selecting a stream does not consume its changes.
 
 ## Expected sample results
 

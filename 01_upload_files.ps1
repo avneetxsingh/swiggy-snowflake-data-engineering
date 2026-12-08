@@ -44,4 +44,4 @@ foreach ($batch in @('initial', 'delta')) {
     }
 }
 
-Write-Host 'Uploads finished. Run 01_check_uploaded_files.sql in your SQL editor.'
+Write-Host 'Uploads finished. Run sql/01_check_uploaded_files.sql in your SQL editor.'

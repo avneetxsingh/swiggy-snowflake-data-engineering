@@ -45,17 +45,24 @@ The **fact grain is one row per order item**. An order with three item lines pro
 
 ## Repository guide
 
+```text
+sql/          Snowflake setup, pipelines, reporting and validation
+dashboard/   Streamlit app and deployment configuration
+data/        Dataset setup guide; downloaded CSVs stay local
+docs/        Validation notes
+```
+
 | Files | Purpose |
 |---|---|
-| `00_environment_setup.sql` | Database, schemas, file format, stage and governance objects. |
-| `01_upload_files.ps1`, `01_check_uploaded_files.sql` | Upload files and inspect the stage. |
-| SQL files `02` to `07` | Location, restaurant, customer, address, menu and delivery-agent dimensions. |
-| `08_delivery.sql`, `09_orders.sql`, `10_order_items.sql` | Transaction ingestion and clean merges. |
-| `11_date_dimension.sql` | Calendar generation. |
-| `12_order_item_fact.sql` | Fact loading and source-quality checks. |
-| `13_reporting_views.sql` | Revenue aggregations. |
+| `sql/00_environment_setup.sql` | Database, schemas, file format, stage and governance objects. |
+| `01_upload_files.ps1`, `sql/01_check_uploaded_files.sql` | Upload files and inspect the stage. |
+| `sql/02` to `sql/07` | Location, restaurant, customer, address, menu and delivery-agent dimensions. |
+| `sql/08_delivery.sql`, `sql/09_orders.sql`, `sql/10_order_items.sql` | Transaction ingestion and clean merges. |
+| `sql/11_date_dimension.sql` | Calendar generation. |
+| `sql/12_order_item_fact.sql` | Fact loading and source-quality checks. |
+| `sql/13_reporting_views.sql` | Revenue aggregations. |
 | `14_streamlit_dashboard.ps1`, `dashboard/` | Dashboard source and deployment. |
-| `15_validate_project.sql` | Read-only validation queries. |
+| `sql/15_validate_project.sql` | Read-only validation queries. |
 
 ## Run it
 
@@ -63,15 +70,15 @@ You need Snowflake, Snowflake CLI and PowerShell. The scripts use `SYSADMIN`, da
 
 1. Clone this repository and obtain the tutorial's CSV files using the [dataset guide](data/README.md).
 2. Configure a CLI connection named `swiggy` with your own account, user and authentication method. Keep credentials outside the repository.
-3. Run `00_environment_setup.sql` in your Snowflake SQL editor.
+3. Run `sql/00_environment_setup.sql` in your Snowflake SQL editor.
 4. Upload the files from the repository root:
 
    ```powershell
    .\01_upload_files.ps1
    ```
 
-5. Run `01_check_uploaded_files.sql`, then SQL files `02` through `13` in numeric order. Keep autocommit enabled so downstream streams can see each completed stage.
-6. Run `15_validate_project.sql` and compare the results with [the validation notes](docs/validation.md).
+5. Run `sql/01_check_uploaded_files.sql`, then SQL files `02` through `13` in the `sql/` folder in numeric order. Keep autocommit enabled so downstream streams can see each completed stage.
+6. Run `sql/15_validate_project.sql` and compare the results with [the validation notes](docs/validation.md).
 7. Deploy the dashboard:
 
    ```powershell
