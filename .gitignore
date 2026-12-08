@@ -1,0 +1,22 @@
+dashboard/output/
+__pycache__/
+*.pyc
+.venv/
+.env
+.env.*
+.snowflake/
+connections.toml
+*.pem
+*.p8
+*.p12
+*.key
+*.log
+*.zip
+*.code-workspace
+test.sql
+Thumbs.db
+.DS_Store
+
+# Download tutorial data locally; redistribution terms are not supplied.
+data/**
+!data/README.md

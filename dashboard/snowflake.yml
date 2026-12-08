@@ -1,0 +1,14 @@
+definition_version: 2
+entities:
+  revenue_dashboard:
+    type: streamlit
+    identifier:
+      name: SWIGGY_REVENUE_DASHBOARD
+      database: SWIGGY_DB
+      schema: CONSUMPTION_SCH
+    query_warehouse: COMPUTE_WH
+    runtime_name: SYSTEM$WAREHOUSE_RUNTIME
+    main_file: streamlit_app.py
+    artifacts:
+      - streamlit_app.py
+      - environment.yml
